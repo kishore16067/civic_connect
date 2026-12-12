@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect | Report. Track. Improve.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="civic-ui.css">
+</head>
+<body class="homepage">
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Civic<span>Connect</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#issues">Issues</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+
+            <div>
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+                <a href="admin-login.html" class="login-btn">Admin login</a>
+                <a href="staff-login.html" class="login-btn">Staff login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">BUILD A BETTER COMMUNITY</p>
+
+            <h1>Your City.<br>
+                Your Voice.<br>
+                <span>Your Responsibility.</span>
+            </h1>
+
+            <p class="description">
+                Report civic problems in your locality and help
+                make your neighbourhood cleaner, safer and better.
+            </p>
+
+            <a href="login.html" class="report-btn">Report a Complaint →</a>
+        </div>
+    </section>
+    <section class="about" id="features">
+        <div class="section-heading">
+            <p class="tagline">A CLEARER WAY TO GET THINGS DONE</p>
+            <h2>Built for responsive public service</h2>
+            <p>Keep every report organized, visible, and moving toward resolution.</p>
+        </div>
+        <div class="steps">
+            <article class="step"><h3>Local reporting</h3><p>Send an issue with a clear location and supporting photographs.</p></article>
+            <article class="step"><h3>Visible progress</h3><p>Follow the complaint status and read updates as work progresses.</p></article>
+            <article class="step"><h3>Accountable resolution</h3><p>See the department response, completion evidence, and resolution history.</p></article>
+        </div>
+    </section>
+
+    <section class="stats" id="issues">
+        <div class="stat-card">
+            <h2 id="total">0</h2>
+            <p>Total Complaints</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="resolved">0</h2>
+            <p>Resolved Issues</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="pending">0</h2>
+            <p>Pending Issues</p>
+        </div>
+    </section>
+<section class="featured-issues">
+    <div class="section-heading">
+        <p class="tagline">MAKE YOUR CITY BETTER</p>
+        <h2>Common Civic Issues</h2>
+        <p>Help us identify problems and build a better community together.</p>
+    </div>
+
+    <div class="issue-grid">
+
+        <div class="issue-card">
+            <div class="issue-icon" aria-hidden="true">🛣️</div>
+            <h3>Road & Potholes</h3>
+            <p>Report damaged roads, potholes and unsafe streets.</p>
+            <span class="issue-label">Infrastructure</span>
+        </div>
+
+        <div class="issue-card">
+            <div class="issue-icon" aria-hidden="true">🗑️</div>
+            <h3>Garbage Overflow</h3>
+            <p>Report overflowing bins and uncollected waste.</p>
+            <span class="issue-label">Cleanliness</span>
+        </div>
+
+        <div class="issue-card">
+            <div class="issue-icon" aria-hidden="true">💧</div>
+            <h3>Water Leakage</h3>
+            <p>Report leaking pipelines and water supply problems.</p>
+            <span class="issue-label">Water Management</span>
+        </div>
+
+        <div class="issue-card">
+            <div class="issue-icon" aria-hidden="true">💡</div>
+            <h3>Streetlight Issues</h3>
+            <p>Report broken streetlights and dark public areas.</p>
+            <span class="issue-label">Public Safety</span>
+        </div>
+
+    </div>
+</section>
+    <section class="about" id="about">
+        <h2>How CivicConnect Works</h2>
+
+        <div class="steps">
+            <div class="step">
+                <h3>01. Report</h3>
+                <p>Submit a complaint with its location and photograph.</p>
+            </div>
+
+            <div class="step">
+                <h3>02. Track</h3>
+                <p>Follow the progress of your submitted complaint.</p>
+            </div>
+
+            <div class="step">
+                <h3>03. Resolve</h3>
+                <p>Authorities take action and update the complaint status.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 CivicConnect · Civic issues, followed through.</p>
+        <nav aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#about">How it works</a>
+            <a href="login.html">Citizen login</a>
+            <a href="register.html">Create an account</a>
+            <a href="admin-login.html">Admin login</a>
+            <a href="staff-login.html">Staff login</a>
+        </nav>
+    </footer>
+
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

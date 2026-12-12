@@ -1,0 +1,4 @@
+.photo-preview-modal { max-width: min(94vw, 1100px); max-height: 94vh; padding: 44px 16px 16px; border: 0; border-radius: 12px; background: #0f172a; }
+.photo-preview-modal::backdrop { background: #020617cc; }
+.photo-preview-modal img { display: block; max-width: 90vw; max-height: 82vh; object-fit: contain; }
+.photo-preview-close { position: absolute; top: 8px; right: 8px; padding: 7px 12px; border: 0; border-radius: 6px; color: #fff; background: #334155; cursor: pointer; }

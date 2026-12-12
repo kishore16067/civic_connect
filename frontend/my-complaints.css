@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fa;
+    color: #263238;
+}
+
+header {
+    background: #123b5d;
+    color: white;
+    padding: 25px 8%;
+}
+
+header h1 {
+    font-size: 28px;
+}
+
+header p {
+    margin-top: 6px;
+    color: #cbdce9;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.container h2 {
+    color: #123b5d;
+    margin-bottom: 12px;
+}
+
+.container > p {
+    color: #667085;
+    margin-bottom: 25px;
+}
+
+#complaintsList {
+    display: grid;
+    gap: 20px;
+}
+
+.complaint-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #1976d2;
+}
+
+.complaint-card h3 {
+    margin-bottom: 12px;
+    color: #123b5d;
+}
+
+.complaint-card p {
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.container > a {
+    display: inline-block;
+    margin-top: 25px;
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container > a:hover {
+    text-decoration: underline;
+}
+
+.photo-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.photo-gallery figure { margin: 0; }
+.photo-gallery img { width: 120px; height: 90px; object-fit: cover; border-radius: 7px; cursor: zoom-in; }

@@ -1,0 +1,31 @@
+backend/.env
+backend/node_modules/
+backend/uploads/
+*.log
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Uploaded files
+uploads/
+backend/uploads/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store

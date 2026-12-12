@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Profile | CivicConnect</title><link rel="stylesheet" href="citizen-profile.css">    <link rel="stylesheet" href="civic-ui.css">
+</head>
+<body data-requires-citizen="true"><header><strong>CivicConnect</strong><nav class="citizen-nav" data-citizen-navigation aria-label="Citizen navigation"><a href="index.html">Home</a><a href="report.html">Report a Complaint</a><a href="my-complaints.html">My Complaints</a><a href="citizen-profile.html">My Profile</a><button type="button" data-citizen-logout>Logout</button><span id="citizen-nav-message" role="status" aria-live="polite"></span></nav></header>
+<main><h1>My profile</h1><p id="profile-message" role="status">Loading your profile…</p>
+<section id="profile-content" hidden>
+<div class="profile-card"><h2 id="citizen-name"></h2><p>Email: <span id="citizen-email"></span></p><p>Phone: <span id="citizen-phone"></span></p><p>Account created: <span id="created-at"></span></p></div>
+<section><h2>Complaint summary</h2><div id="stats" class="stats"></div></section>
+<section class="forms"><form id="profile-form"><h2>Edit profile</h2><label>Full name<input name="full_name" required maxlength="150"></label><label>Phone number<input name="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label><label>Email (read-only)<input id="email-input" type="email" readonly></label><button>Save profile</button><p id="profile-save-message" role="status"></p></form>
+<form id="password-form"><h2>Change password</h2><label>Current password<input name="current_password" type="password" required autocomplete="current-password"></label><label>New password<input name="new_password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button>Change password</button><p id="password-message" role="status"></p></form></section>
+</section></main><script src="api-config.js"></script><script src="citizen-navigation.js"></script><script src="citizen-profile.js"></script></body></html>
+

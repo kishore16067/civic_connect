@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CivicConnect</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="civic-ui.css">
+</head>
+<body>
+
+    <header>
+        <h1>CivicConnect Admin Dashboard</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <h2>Manage Civic Complaints</h2>
+        <p>View and manage complaints submitted by citizens.</p>
+
+        <section class="stats">
+            <div class="card">
+                <h3>Total Complaints</h3>
+                <p id="totalComplaints">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <p id="pendingComplaints">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Resolved</h3>
+                <p id="resolvedComplaints">0</p>
+            </div>
+            <div class="card">
+                <h3>Rejected</h3>
+                <p id="rejectedComplaints">0</p>
+            </div>
+        </section>
+
+        <section class="chart-grid" aria-label="Complaint statistics charts">
+            <article class="panel"><h2>Complaints by category</h2><canvas id="categoryChart" role="img" aria-label="Bar chart of complaints by category"></canvas></article>
+            <article class="panel"><h2>Complaints by state and city</h2><canvas id="locationChart" role="img" aria-label="Bar chart of complaints by location"></canvas></article>
+        </section>
+
+        <section class="panel">
+            <h2>Recent complaints</h2>
+            <div id="recentComplaints" class="recent-list">Loading recent complaints…</div>
+        </section>
+
+        <section class="panel">
+            <h2>All complaints</h2>
+            <div class="filters">
+                <label>Search ID or title<input id="complaintSearch" type="search" placeholder="e.g. 102 or broken streetlight"></label>
+                <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+                <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+                <label>State<select id="stateFilter"><option value="">All states</option></select></label>
+                <label>City<select id="cityFilter"><option value="">All cities</option></select></label>
+            </div>
+            <div id="complaintsList" class="complaints-list">Loading complaints…</div>
+        </section>
+
+        <section class="panel">
+            <h2>Departments</h2>
+            <p id="departmentSetupHint" class="setup-hint"></p>
+            <form id="departmentCreateForm" class="department-form">
+                <label for="departmentName">Add a department
+                    <input id="departmentName" name="department_name" required minlength="2" maxlength="120" placeholder="For example, Public Works">
+                </label>
+                <button type="submit">Add department</button>
+            </form>
+            <p id="departmentFormMessage" class="inline-message" role="status" aria-live="polite"></p>
+            <div id="departmentList" class="department-list"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Staff accounts</h2>
+            <form id="staffCreateForm" class="staff-form">
+                <label>Full name<input name="full_name" required maxlength="150"></label>
+                <label>Email<input name="email" type="email" required maxlength="254"></label>
+                <label>Phone<input name="phone" inputmode="numeric" pattern="[0-9]{10}" required aria-describedby="phone-help"><small id="phone-help">10 digits</small></label>
+                <label>Temporary password<input name="password" type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+                <button type="submit">Create staff account</button>
+            </form>
+            <p id="staffFormMessage" class="inline-message" role="status"></p>
+            <div id="staffList" class="staff-list">Loading staff…</div>
+        </section>
+
+        <section class="panel">
+            <h2>Citizen feedback and ratings</h2>
+            <div id="feedbackList" class="feedback-list">Loading feedback…</div>
+        </section>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
+

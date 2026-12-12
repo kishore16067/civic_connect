@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Complaints | CivicConnect</title>
+
+    <link rel="stylesheet" href="my-complaints.css">
+    <link rel="stylesheet" href="photo-preview.css">
+    <link rel="stylesheet" href="civic-ui.css">
+</head>
+
+<body data-requires-citizen="true">
+
+    <header>
+        <h1>CivicConnect</h1>
+        <nav class="citizen-nav" data-citizen-navigation aria-label="Citizen navigation">
+            <a href="index.html">Home</a>
+            <a href="report.html">Report a Complaint</a>
+            <a href="my-complaints.html">My Complaints</a>
+            <a href="citizen-profile.html">My Profile</a>
+            <button type="button" data-citizen-logout>Logout</button>
+            <span id="citizen-nav-message" role="status" aria-live="polite"></span>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2>Track Your Complaints</h2>
+
+        <p>View and track the civic complaints you have submitted.</p>
+
+        <div id="complaintsList">
+            <p>Loading your complaints...</p>
+        </div>
+
+        <a href="report.html">← Submit a New Complaint</a>
+
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="citizen-navigation.js"></script>
+    <script src="photo-preview.js"></script>
+    <script src="my-complaints.js"></script>
+
+</body>
+</html>
+

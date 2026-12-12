@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report an Issue | CivicConnect</title>
+
+    <link rel="stylesheet" href="report.css">
+    <link rel="stylesheet" href="civic-ui.css">
+    <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+
+<body data-requires-citizen="true">
+
+    <header class="navbar">
+        <div class="logo">Civic<span>Connect</span></div>
+        <nav class="citizen-nav" data-citizen-navigation aria-label="Citizen navigation">
+            <a href="index.html">Home</a>
+            <a href="report.html">Report a Complaint</a>
+            <a href="my-complaints.html">My Complaints</a>
+            <a href="citizen-profile.html">My Profile</a>
+            <button type="button" data-citizen-logout>Logout</button>
+            <span id="citizen-nav-message" role="status" aria-live="polite"></span>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <p class="tagline">MAKE YOUR VOICE HEARD</p>
+            <h1>Report a Civic Issue</h1>
+            <p>Help us identify and resolve problems in your community.</p>
+        </div>
+
+        <form id="complaintForm">
+
+            <h2>Complaint Details</h2>
+
+            <label for="title">Complaint Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="Example: Large pothole near main road"
+                required
+            >
+
+            <label for="category">Complaint Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="1">Road Damage</option>
+                <option value="2">Garbage Overflow</option>
+                <option value="3">Water Leakage</option>
+                <option value="4">Streetlight Failure</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                rows="5"
+                placeholder="Describe the problem..."
+                required
+            ></textarea>
+
+            <h2>Complaint Location</h2>
+
+            <label for="state">State</label>
+            <select id="state" required>
+                <option value="">Loading states...</option>
+            </select>
+
+            <label for="district">District</label>
+            <select id="district" required disabled>
+                <option value="">Select State First</option>
+            </select>
+
+            <label for="place">Town / sub-district / local area</label>
+            <select id="place" disabled>
+                <option value="">Select District First</option>
+            </select>
+            <p class="upload-help">Choose an official LGD sub-district or enter your town, village, ward, or locality below. <a href="https://lgdirectory.gov.in/" target="_blank" rel="noreferrer">About the Local Government Directory</a></p>
+            <label for="manualPlace">Place name</label>
+            <input id="manualPlace" type="text" maxlength="120" minlength="2" autocomplete="address-level3" placeholder="Select a place above or enter one manually">
+            <p id="locationMessage" class="upload-message" role="status" aria-live="polite"></p>
+
+            <h3>Pin the exact issue location</h3>
+            <p class="upload-help">Search for an address, click the map, drag the marker, or use your current location. Browser location permission is optional.</p>
+            <div class="map-search-row">
+                <label for="mapSearch">Search an address or place</label>
+                <input id="mapSearch" type="search" maxlength="160" placeholder="Street, landmark, or address">
+                <button id="mapSearchButton" class="secondary-button" type="button">Search map</button>
+                <button id="useCurrentLocation" class="secondary-button" type="button">Use my location</button>
+            </div>
+            <p id="mapMessage" class="upload-message" role="status" aria-live="polite"></p>
+            <div id="mapSearchResults" class="map-search-results" aria-label="Map search results"></div>
+            <div id="complaintLocationMap" class="civic-map" role="application" aria-label="Map for choosing complaint location"></div>
+            <p class="map-attribution">Address search by <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noreferrer">OpenStreetMap Nominatim</a>.</p>
+            <label for="locationAddress">Selected address (you can edit this)</label>
+            <input id="locationAddress" type="text" maxlength="500" autocomplete="street-address" placeholder="Choose a pin or enter the issue address">
+            <p id="selectedCoordinates" class="coordinate-readout">No map pin selected</p>
+
+            <h2>Upload Photographs</h2>
+
+            <label for="image">Complaint Photograph</label>
+            <input
+                type="file"
+                id="image"
+                accept="image/jpeg,image/jpg,.jpg,.jpeg,image/png,image/webp"
+                multiple
+            >
+            <p class="upload-help">Optional: up to 4 JPEG, PNG, or WebP images, 2 MB each.</p>
+            <p id="photoMessage" class="upload-message" role="alert" aria-live="polite"></p>
+            <div id="photoPreviews" class="photo-previews" aria-label="Selected complaint photographs"></div>
+
+            <button type="submit" id="submitBtn">
+                Submit Complaint →
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="citizen-navigation.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="civic-map.js"></script>
+    <script src="report.js"></script>
+
+</body>
+</html>
+

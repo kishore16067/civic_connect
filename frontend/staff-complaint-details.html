@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assigned Complaint | CivicConnect</title>
+    <link rel="stylesheet" href="staff-dashboard.css">
+    <link rel="stylesheet" href="photo-preview.css">
+    <link rel="stylesheet" href="civic-ui.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+    <header>
+        <h1>CivicConnect Staff</h1>
+        <nav><a href="staff-dashboard.html">Back to assigned complaints</a><button id="logoutBtn" type="button">Logout</button></nav>
+    </header>
+    <main>
+        <p id="detailMessage" role="status" aria-live="polite">Loading complaint…</p>
+        <article id="complaintDetail" class="complaint-card" hidden>
+            <p class="eyebrow">ASSIGNED COMPLAINT</p>
+            <h2 id="complaintTitle"></h2>
+            <p id="complaintMeta"></p>
+            <p><strong>Citizen:</strong> <span id="citizenName"></span></p>
+            <p><strong>Department:</strong> <span id="departmentName"></span></p>
+            <p><strong>Description:</strong></p>
+            <p id="complaintDescription" class="description"></p>
+            <section id="complaintLocationSection" hidden>
+                <h3>Exact issue location</h3>
+                <p id="complaintLocationAddress"></p>
+                <p id="complaintCoordinates" class="coordinate-readout"></p>
+                <div id="complaintLocationMap" class="civic-map" aria-label="Assigned complaint location map"></div>
+                <p id="complaintMapUnavailable" hidden>This older complaint has no saved map coordinates.</p>
+                <p class="map-attribution">Address data by <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noreferrer">OpenStreetMap Nominatim</a>.</p>
+                <a id="complaintDirections" class="map-directions" target="_blank" rel="noopener noreferrer" hidden>Get Directions</a>
+            </section>
+            <section id="sourcePhotoSection" hidden>
+                <h3>Complaint photograph</h3>
+                <img id="sourcePhoto" class="complaint-photo" alt="Photograph submitted with the complaint">
+            </section>
+            <section>
+                <h3>Citizen complaint photographs</h3>
+                <div id="citizenPhotos" class="photo-gallery"></div>
+            </section>
+            <section>
+                <h3>Completion photographs</h3>
+                <div id="completionPhotos" class="photo-gallery"></div>
+            </section>
+            <section>
+                <h3>Status history</h3>
+                <ol id="statusHistory" class="history-list"></ol>
+            </section>
+        </article>
+    </main>
+    <script src="api-config.js"></script>
+    <script src="photo-preview.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="civic-map.js"></script>
+    <script src="staff-complaint-details.js"></script>
+</body>
+</html>
+

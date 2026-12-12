@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect - Staff Dashboard</title>
+    <link rel="stylesheet" href="staff-dashboard.css">
+    <link rel="stylesheet" href="photo-preview.css">
+    <link rel="stylesheet" href="civic-ui.css">
+</head>
+<body>
+    <header>
+        <h1>CivicConnect - Staff Dashboard</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <section id="profilePanel" class="profile-panel" aria-label="Staff profile">
+            <p class="eyebrow">STAFF PROFILE</p>
+            <h2 id="staffName">Loading profile…</h2>
+            <p id="staffEmail"></p>
+            <p><strong>Department:</strong> <span id="staffDepartment">Loading…</span></p>
+        </section>
+
+        <section class="complaint-section">
+            <h2>Assigned complaints</h2>
+            <div class="filters">
+                <label>Search ID or title<input id="complaintSearch" type="search" placeholder="Search complaints"></label>
+                <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+                <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+                <label>State<select id="stateFilter"><option value="">All states</option></select></label>
+                <label>City<select id="cityFilter"><option value="">All cities</option></select></label>
+            </div>
+            <div id="complaintsList" aria-live="polite">Loading assigned complaints…</div>
+        </section>
+        <p id="pageMessage" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="api-config.js"></script>
+    <script src="photo-preview.js"></script>
+    <script src="staff-dashboard.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details | CivicConnect</title>
+    <link rel="stylesheet" href="complaint-details.css">
+    <link rel="stylesheet" href="photo-preview.css">
+    <link rel="stylesheet" href="civic-ui.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="map.css">
+</head>
+<body>
+    <header>
+        <div><strong>CivicConnect</strong><span> Complaint tracking</span></div>
+        <nav class="citizen-nav" data-citizen-navigation aria-label="Citizen navigation" hidden>
+            <a href="index.html">Home</a>
+            <a href="report.html">Report a Complaint</a>
+            <a href="my-complaints.html">My Complaints</a>
+            <a href="citizen-profile.html">My Profile</a>
+            <button type="button" data-citizen-logout>Logout</button>
+            <span id="citizen-nav-message" role="status" aria-live="polite"></span>
+        </nav>
+    </header>
+    <main class="page-shell">
+                <p id="page-message" class="notice" role="status" aria-live="polite">Loading complaint…</p>
+        <article id="complaint-detail" hidden>
+            <div class="detail-heading">
+                <div>
+                    <p class="eyebrow" id="view-type">COMPLAINT TRACKING</p>
+                    <h1 id="complaint-title"></h1>
+                    <p class="complaint-id" id="complaint-id"></p>
+                </div>
+                <span class="status-pill" id="current-status"></span>
+            </div>
+            <section class="facts" aria-label="Complaint information">
+                <div><span>Category</span><strong id="category"></strong></div>
+                <div><span>Location</span><strong id="location"></strong></div>
+                <div><span>Submitted</span><strong id="submitted"></strong></div>
+                <div id="assignment-fact" hidden><span>Assigned to</span><strong id="assignment"></strong></div>
+            </section>
+            <section id="complaintLocationSection" hidden>
+                <h2>Complaint map location</h2>
+                <p id="complaintLocationAddress"></p>
+                <p id="complaintCoordinates" class="coordinate-readout"></p>
+                <div id="complaintLocationMap" class="civic-map" aria-label="Complaint location map"></div>
+                <p id="complaintMapUnavailable" hidden>This older complaint has no saved map coordinates.</p>
+                <p class="map-attribution">Address data by <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noreferrer">OpenStreetMap Nominatim</a>.</p>
+                <a id="complaintDirections" class="map-directions" target="_blank" rel="noopener noreferrer" hidden>Get Directions</a>
+            </section>
+            <section class="description-section">
+                <h2>Issue description</h2>
+                <p id="description"></p>
+            </section>
+            <section id="legacy-photo-section" hidden>
+                <h2>Complaint photograph</h2>
+                <img id="legacy-photo" class="tracking-photo" alt="Photograph submitted with this complaint">
+            </section>
+            <section class="photo-section">
+                <h2>Complaint photographs</h2>
+                <div id="citizen-photo-gallery" class="tracking-photo-gallery"></div>
+            </section>
+            <section class="photo-section">
+                <h2>Completion photographs</h2>
+                <div id="completion-photo-gallery" class="tracking-photo-gallery"></div>
+            </section>
+            <section id="rejection-panel" class="rejection-panel" hidden>
+                <h2>Reason for rejection</h2>
+                <p id="rejection-reason"></p>
+            </section>
+            <section class="timeline-section">
+                <h2>Status timeline</h2>
+                <ol id="status-timeline" class="timeline"></ol>
+                <div id="rejected-step" class="rejected-step" hidden></div>
+            </section>
+            <section class="history-section">
+                <h2>Complete status history</h2>
+                <ol id="history-list" class="history-list"></ol>
+            </section>
+            <section id="citizen-feedback" class="feedback-section" hidden>
+                <h2>Resolution feedback</h2>
+                <form id="feedback-form">
+                    <label for="feedback-rating">Rating</label>
+                    <select id="feedback-rating" required>
+                        <option value="">Choose 1–5 stars</option>
+                        <option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option>
+                        <option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option>
+                    </select>
+                    <label for="feedback-comments">Comments</label>
+                    <textarea id="feedback-comments" maxlength="2000" rows="4" placeholder="How was the resolution?"></textarea>
+                    <button type="submit">Save feedback</button>
+                </form>
+                <p id="feedback-message" role="status"></p>
+            </section>
+            <section id="feedback-readonly" class="feedback-section" hidden>
+                <h2>Citizen feedback</h2><p id="feedback-summary"></p>
+            </section>
+        </article>
+    </main>
+    <script src="api-config.js"></script>
+    <script src="citizen-navigation.js"></script>
+    <script src="photo-preview.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="civic-map.js"></script>
+    <script src="complaint-details.js"></script>
+</body>
+</html>
+

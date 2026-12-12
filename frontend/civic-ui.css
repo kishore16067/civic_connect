@@ -1,0 +1,118 @@
+:root {
+    color-scheme: light;
+    --civic-ink: #172a36;
+    --civic-muted: #5c6e78;
+    --civic-brand: #0e6657;
+    --civic-brand-dark: #094c42;
+    --civic-brand-soft: #e4f3ee;
+    --civic-accent: #d1a453;
+    --civic-line: #d9e4e3;
+    --civic-page: #f3f7f6;
+    --civic-surface: #fff;
+    --civic-radius: 14px;
+    --civic-shadow: 0 12px 32px rgba(26, 57, 54, .08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body:not(.homepage) { min-height: 100vh; margin: 0; background: var(--civic-page); color: var(--civic-ink); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height: 1.55; overflow-x: clip; }
+img, canvas, video { max-width: 100%; }
+main { min-width: 0; }
+a { color: var(--civic-brand); text-underline-offset: .18em; }
+a:hover { color: var(--civic-brand-dark); }
+:focus-visible { outline: 3px solid #d1a453 !important; outline-offset: 3px; }
+
+body:not(.homepage) > header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px clamp(18px, 5vw, 64px); background: #123b38; color: #fff; box-shadow: 0 4px 18px rgba(15, 43, 41, .12); }
+body:not(.homepage) > header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+body:not(.homepage) > header a { color: #f4fbf8; font-weight: 650; text-decoration: none; }
+body:not(.homepage) > header a:hover { color: #cdebdc; }
+.citizen-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.citizen-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; border: 1px solid transparent; border-radius: 9px; }
+.citizen-nav a[aria-current="page"] { border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.11); }
+.citizen-nav [data-citizen-logout] { min-height: 40px; padding: 8px 13px; border-color: rgba(255,255,255,.45); background: transparent; }
+.citizen-nav [data-citizen-logout]:hover { background: rgba(255,255,255,.12); }
+#citizen-nav-message { width: 100%; margin: 0; color: #f4fbf8; font-size: 13px; }
+#citizen-nav-message:empty { display: none; }
+body:not(.homepage) > main { width: min(1160px, calc(100% - 36px)); margin: clamp(24px, 5vw, 48px) auto; }
+body:not(.homepage) main > h1, body:not(.homepage) main > h2 { color: #153f3a; letter-spacing: -.025em; }
+body:not(.homepage) main > p { color: var(--civic-muted); }
+
+button, .button, [type="submit"] { min-height: 42px; padding: 10px 17px; border: 1px solid var(--civic-brand); border-radius: 9px; background: var(--civic-brand); color: #fff; font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; transition: background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+button:hover, .button:hover, [type="submit"]:hover { border-color: var(--civic-brand-dark); background: var(--civic-brand-dark); color: #fff; box-shadow: 0 5px 14px rgba(14, 102, 87, .18); }
+button:active, [type="submit"]:active { transform: translateY(1px); }
+button:disabled, [type="submit"]:disabled { opacity: .58; cursor: wait; box-shadow: none; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { width: 100%; min-width: 0; min-height: 43px; padding: 10px 12px; border: 1px solid #bdceca; border-radius: 9px; background: #fff; color: var(--civic-ink); font: inherit; }
+textarea { min-height: 110px; resize: vertical; }
+input[type="file"] { max-width: 100%; font: inherit; }
+input::placeholder, textarea::placeholder { color: #71828a; opacity: 1; }
+input:disabled, select:disabled, textarea:disabled { background: #edf2f1; color: #64736f; cursor: not-allowed; }
+label { color: #314b50; font-weight: 650; }
+form { min-width: 0; }
+form label { margin: 0; }
+form :is(input, select, textarea) { margin-top: 5px; }
+
+body:not(.homepage) :is(.panel, .card, .complaint-section, .profile-panel, .complaint-card, .profile-card, .notice, .login-container, .register-container, article, .complaint-item, .staff-item, .feedback-item) { border: 1px solid var(--civic-line); border-radius: var(--civic-radius); background: var(--civic-surface); box-shadow: var(--civic-shadow); }
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); }
+.card, .panel { padding: clamp(16px, 2.5vw, 25px); }
+.card h3, .panel h2, .complaint-section h2 { color: #174c43; }
+.filters, .staff-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); }
+.filters label, .staff-form label { min-width: 0; }
+.complaint-actions, .staff-actions { min-width: 0; }
+.complaint-actions > *, .staff-actions > * { min-width: 0; max-width: 100%; }
+.history-list, .feedback-list, .complaints-list, .recent-list, .staff-list { min-width: 0; }
+.tracking-photo-gallery figure, .photo-gallery figure { max-width: 100%; }
+.tracking-photo-gallery img, .photo-gallery img, .complaint-photo, .tracking-photo { max-width: 100%; height: auto; object-fit: contain; }
+.inline-message, [role="status"], [role="alert"] { overflow-wrap: anywhere; }
+#message:empty, #pageMessage:empty, #detailMessage:empty, #profile-save-message:empty, #password-message:empty, #feedback-message:empty { display: none; }
+#message, #pageMessage, #detailMessage, #profile-save-message, #password-message, #feedback-message, .inline-message { margin-block: 8px; color: var(--civic-brand-dark); font-weight: 600; }
+[role="alert"] { color: #a32222; }
+
+/* Sign-in and registration cards share the same restrained civic style. */
+.login-container, .register-container { width: min(100%, 470px); max-height: calc(100vh - 32px); overflow: auto; padding: clamp(22px, 5vw, 42px); border-color: #deebe7; }
+.login-container h1, .register-container h1 { color: #164e43; }
+.login-container h1 span, .register-container h1 span { color: #17816c; }
+.login-container form, .register-container form { display: grid; gap: 10px; }
+.login-container label, .register-container label { margin: 4px 0 0; }
+.login-container button, .register-container button { margin-top: 8px; }
+
+/* Homepage uses the same forest/teal palette with its existing hero and API-driven statistics. */
+.homepage .hero { background-color: #102c2b; }
+.homepage .navbar { border-bottom: 1px solid rgba(255,255,255,.1); }
+.homepage .register-btn, .homepage .report-btn { border-radius: 9px; }
+.homepage .featured-issues, .homepage .about { scroll-margin-top: 24px; }
+.homepage .issue-card, .homepage .step { border-radius: var(--civic-radius); }
+.homepage .stats { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.homepage footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 14px; }
+.homepage footer a { color: #d4e6e1; text-decoration: none; }
+.homepage footer a:hover { color: #fff; text-decoration: underline; }
+.login-role-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }
+.login-role-nav a { color: #0d8062; font-size: 14px; font-weight: 650; text-decoration: none; }
+.login-role-nav a:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+    body:not(.homepage) > header { align-items: flex-start; flex-direction: column; padding: 15px 20px; }
+    body:not(.homepage) > header nav { width: 100%; gap: 10px 16px; }
+    .citizen-nav { justify-content: flex-start; gap: 4px; }
+    .citizen-nav a { padding-inline: 9px; }
+    body:not(.homepage) > main { width: min(calc(100% - 24px), 1160px); margin: 24px auto; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .filters, .staff-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .staff-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .complaint-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+    .detail-heading { flex-wrap: wrap; }
+    .timeline { overflow-x: auto; grid-template-columns: repeat(5, minmax(100px, 1fr)); padding-bottom: 8px; }
+}
+@media (max-width: 480px) {
+    body:not(.homepage) > main { width: calc(100% - 20px); margin: 18px auto; }
+    .stats, .filters, .staff-form { grid-template-columns: minmax(0, 1fr); }
+    .card, .panel, .complaint-section, .profile-panel, .complaint-card { padding: 15px; }
+    .complaint-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .login-container, .register-container { max-height: none; padding: 23px 19px; }
+    .homepage .navbar { align-items: center; }
+    .homepage .nav-links { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,112 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #101f2d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    color: #101f2d;
+    font-size: 30px;
+}
+
+.login-header h1 span {
+    color: #13ad7c;
+}
+
+.login-header p {
+    color: #71808a;
+    margin-top: 10px;
+}
+
+form h2 {
+    color: #172b35;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6e0dc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #13ad7c;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 8px;
+    background: #13ad7c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d8d64;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.register-link a,
+.home-link {
+    color: #0d9b70;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.role-login-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+.role-login-links a { color: #0d9b70; font-size: 14px; font-weight: 650; text-decoration: none; }
+.role-login-links a:hover { text-decoration: underline; }
