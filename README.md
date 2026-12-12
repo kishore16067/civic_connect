@@ -84,7 +84,7 @@ Civic_Issue_Reporting/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/kishore16067/civic_connect.git
 ```
 
 ### 2. Open the Project
